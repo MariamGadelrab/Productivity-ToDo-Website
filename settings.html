@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="settings-page">
+  <div class="settings-card">
+    <h1>Profile Settings</h1>
+
+    <label>Name</label>
+    <input type="text" id="profileName" />
+
+    <label>Email</label>
+    <input type="email" id="profileEmail" />
+
+    <label>Theme</label>
+    <select id="themeSelect">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+
+    <button onclick="saveSettings()">Save Settings</button>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </div>
+</div>
+
+<script src="js/settings.js"></script>
+</body>
+</html>

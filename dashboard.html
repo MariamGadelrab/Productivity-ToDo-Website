@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <h2>TaskFlow</h2>
+    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <h1 id="greeting">Hello 👋</h1>
+        <p>Manage your tasks and productivity.</p>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search tasks..." oninput="renderTasks()" />
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3 id="totalTasks">0</h3>
+        <p>Total Tasks</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="completedTasks">0</h3>
+        <p>Completed</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="pendingTasks">0</h3>
+        <p>Pending</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="progressPercent">0%</h3>
+        <p>Progress</p>
+      </div>
+    </section>
+
+    <button class="btn" onclick="openModal()">+ Add Task</button>
+
+    <section class="task-board">
+      <div class="task-column" ondrop="drop(event, 'todo')" ondragover="allowDrop(event)">
+        <h2>To Do</h2>
+        <div id="todo" class="task-list"></div>
+      </div>
+
+      <div class="task-column" ondrop="drop(event, 'progress')" ondragover="allowDrop(event)">
+        <h2>In Progress</h2>
+        <div id="progress" class="task-list"></div>
+      </div>
+
+      <div class="task-column" ondrop="drop(event, 'completed')" ondragover="allowDrop(event)">
+        <h2>Completed</h2>
+        <div id="completed" class="task-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="taskModal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Add New Task</h2>
+
+    <input type="hidden" id="taskId" />
+    <input type="text" id="taskTitle" placeholder="Task title" />
+    <textarea id="taskDescription" placeholder="Task description"></textarea>
+
+    <select id="taskPriority">
+      <option value="Low">Low Priority</option>
+      <option value="Medium">Medium Priority</option>
+      <option value="High">High Priority</option>
+    </select>
+
+    <input type="date" id="taskDate" />
+
+    <div class="modal-actions">
+      <button onclick="saveTask()">Save</button>
+      <button onclick="closeModal()" class="secondary-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

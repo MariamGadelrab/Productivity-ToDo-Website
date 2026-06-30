@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+
+<div class="auth-box">
+  <h2>Welcome to TaskFlow</h2>
+  <p>Create your account or login to continue.</p>
+
+  <input type="text" id="name" placeholder="Full Name" />
+  <input type="email" id="email" placeholder="Email Address" />
+  <input type="password" id="password" placeholder="Password" />
+
+  <button onclick="registerUser()">Register</button>
+  <button onclick="loginUser()" class="secondary-btn">Login</button>
+
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
